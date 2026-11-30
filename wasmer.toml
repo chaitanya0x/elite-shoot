@@ -1,0 +1,22 @@
+[package]
+name = "your-wasmer-username/elite-shoot"
+version = "1.0.0"
+description = "ELITE SHOOT — Creative Video Production & Reels Studio"
+license = "MIT"
+
+[dependencies]
+"wasmer/static-web-server" = "*"
+
+[fs]
+"/public" = "dist"
+
+[[command]]
+name = "serve"
+module = "wasmer/static-web-server:webserver"
+runner = "wasi"
+
+[command.annotations.wasi]
+main-args = [
+  "--root", "/public",
+  "--page404", "/public/index.html",
+]

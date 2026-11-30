@@ -1,0 +1,9 @@
+kind: wasmer.io/App.v0
+name: elite-shoot
+owner: your-wasmer-username
+package: your-wasmer-username/elite-shoot
+
+cdn_cache:
+  enabled: true
+
+debug: false
