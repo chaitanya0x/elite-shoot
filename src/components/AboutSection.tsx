@@ -1,7 +1,10 @@
+import { useState } from 'react';
+import { Camera } from 'lucide-react';
 import { FOUNDERS, SITE_CONFIG } from '../data/siteConfig';
 import { Reveal } from './Reveal';
 
 export function AboutSection() {
+  const [brokenPhotos, setBrokenPhotos] = useState<Record<string, boolean>>({});
   return (
     <section
       id="about"
@@ -222,14 +225,14 @@ export function AboutSection() {
           </Reveal>
         </div>
 
-        {/* Startup Owners / Founders Showcase */}
-        <div className="mt-20 pt-16 border-t border-white/10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        {/* Startup Leadership: Compact Founder & Co-Founder Strip */}
+        <div className="mt-16 pt-12 border-t border-white/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <p className="text-xs tracking-[0.22em] uppercase text-[#C9A96E] mb-2">
                 Leadership
               </p>
-              <h3 className="font-display text-4xl sm:text-5xl tracking-[0.04em] text-white leading-[0.95]">
+              <h3 className="font-display text-3xl sm:text-4xl tracking-[0.04em] text-white leading-[0.95]">
                 MEET THE{' '}
                 <span className="font-editorial italic font-medium text-[#C9A96E] tracking-normal">
                   OWNERS
@@ -242,24 +245,49 @@ export function AboutSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {FOUNDERS.map((founder, index) => (
-              <Reveal key={founder.id} delayMs={index * 80}>
-                <article className="group h-full bg-[#121212] border border-white/10 hover:border-[#C9A96E]/55 transition-colors duration-300">
-                  <div className="p-6 sm:p-7">
-                    <div className="text-xs uppercase tracking-[0.16em] text-[#C9A96E]">
-                      {founder.label}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {FOUNDERS.map((founder, index) => {
+              const hasError = Boolean(brokenPhotos[founder.id]);
+              return (
+                <Reveal key={founder.id} delayMs={index * 80}>
+                  <article className="group h-full bg-[#121212] border border-white/10 hover:border-[#C9A96E]/55 transition-colors duration-300 p-4 sm:p-5 flex items-center gap-5">
+                    <div className="relative w-24 h-28 sm:w-28 sm:h-32 shrink-0 overflow-hidden bg-[#0b0b0b] border border-[#C9A96E]/30">
+                      {hasError ? (
+                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1b150e] to-[#080808]">
+                          <Camera className="w-6 h-6 text-[#C9A96E]" />
+                        </div>
+                      ) : (
+                        <img
+                          src={founder.imagePath}
+                          alt={`${founder.label} — ${founder.role}`}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setBrokenPhotos((prev) => ({
+                              ...prev,
+                              [founder.id]: true,
+                            }))
+                          }
+                          className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                        />
+                      )}
                     </div>
-                    <h4 className="mt-2 font-display text-2xl sm:text-3xl tracking-[0.04em] text-white">
-                      {founder.role}
-                    </h4>
-                    <p className="mt-2 text-sm text-[#A0A0A0] leading-relaxed">
-                      {founder.focus}
-                    </p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+
+                    <div className="min-w-0">
+                      <div className="text-[11px] uppercase tracking-[0.16em] text-[#C9A96E]">
+                        {founder.label}
+                      </div>
+                      <h4 className="mt-1.5 font-display text-xl sm:text-2xl tracking-[0.04em] text-white leading-tight">
+                        {founder.role}
+                      </h4>
+                      <p className="mt-1.5 text-xs sm:text-sm text-[#A0A0A0] leading-relaxed">
+                        {founder.focus}
+                      </p>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </div>

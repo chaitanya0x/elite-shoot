@@ -196,24 +196,27 @@ export interface FounderProfile {
   label: string;
   role: string;
   focus: string;
+  imagePath: string;
 }
 
 /**
- * STARTUP OWNERS / FOUNDERS:
- * Update `label` with each founder's name whenever ready.
+ * STARTUP LEADERSHIP:
+ * Founder (black blazer) & Co-Founder (blue blazer).
  */
 export const FOUNDERS: FounderProfile[] = [
   {
     id: 'founder-1',
-    label: 'Co-Founder · ELITE SHOOT',
+    label: 'Founder · ELITE SHOOT',
     role: 'Creative Direction & Cinematography',
     focus: 'Visual storytelling, camera movement, and on-set lighting direction.',
+    imagePath: '/assets/aistudio/sravan_ce5b2338.jpeg',
   },
   {
     id: 'founder-2',
     label: 'Co-Founder · ELITE SHOOT',
     role: 'Video Editing & Brand Promotions',
     focus: 'Color grading, rhythmic Reels pacing, and deadline-driven production.',
+    imagePath: '/assets/aistudio/mogga_a49b70ae.jpeg',
   },
 ];
 
