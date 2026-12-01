@@ -190,3 +190,33 @@ export const WHY_CHOOSE_POINTS = [
     detail: 'From pre-shoot planning to final export optimization for Instagram.',
   },
 ] as const;
+
+export interface FounderProfile {
+  id: string;
+  label: string;
+  role: string;
+  focus: string;
+  imagePath: string;
+}
+
+/**
+ * STARTUP OWNERS / FOUNDERS:
+ * Update `label` with each founder's name whenever ready.
+ */
+export const FOUNDERS: FounderProfile[] = [
+  {
+    id: 'founder-1',
+    label: 'Co-Founder · ELITE SHOOT',
+    role: 'Creative Direction & Cinematography',
+    focus: 'Visual storytelling, camera movement, and on-set lighting direction.',
+    imagePath: '/assets/aistudio/WhatsApp_Image_2026-11-30_at_4.13.21_PM_c9b542bc.jpeg',
+  },
+  {
+    id: 'founder-2',
+    label: 'Co-Founder · ELITE SHOOT',
+    role: 'Video Editing & Brand Promotions',
+    focus: 'Color grading, rhythmic Reels pacing, and deadline-driven production.',
+    imagePath: '/assets/aistudio/Screenshot_2026-11-30_160138_e7ecb826.png',
+  },
+];
+

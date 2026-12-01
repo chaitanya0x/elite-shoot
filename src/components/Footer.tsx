@@ -77,6 +77,9 @@ export function Footer() {
 
         <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#A0A0A0]">
           <p>&copy; 2026 ELITE SHOOT. All Rights Reserved.</p>
+          <p className="text-[11px] tracking-[0.16em] uppercase text-white/45">
+            built by chaitanya
+          </p>
           <p className="text-white/50">
             Cinematic Video Production · Reels · Business Promotions
           </p>
