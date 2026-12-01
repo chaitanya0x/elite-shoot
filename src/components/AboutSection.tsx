@@ -1,10 +1,7 @@
-import { useState } from 'react';
-import { Camera } from 'lucide-react';
 import { FOUNDERS, SITE_CONFIG } from '../data/siteConfig';
 import { Reveal } from './Reveal';
 
 export function AboutSection() {
-  const [brokenPhotos, setBrokenPhotos] = useState<Record<string, boolean>>({});
   return (
     <section
       id="about"
@@ -246,52 +243,23 @@ export function AboutSection() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {FOUNDERS.map((founder, index) => {
-              const hasError = Boolean(brokenPhotos[founder.id]);
-              return (
-                <Reveal key={founder.id} delayMs={index * 80}>
-                  <article className="group bg-[#121212] border border-white/10 hover:border-[#C9A96E]/55 transition-colors duration-300 overflow-hidden">
-                    <div className="relative aspect-[5/4] overflow-hidden bg-[#0b0b0b]">
-                      {hasError ? (
-                        <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#1b150e] to-[#080808] p-6 text-center">
-                          <Camera className="w-8 h-8 text-[#C9A96E]" />
-                          <span className="font-display text-2xl tracking-[0.08em] text-white">
-                            {founder.label}
-                          </span>
-                        </div>
-                      ) : (
-                        <img
-                          src={founder.imagePath}
-                          alt={`${founder.label} — ${founder.role}`}
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          onError={() =>
-                            setBrokenPhotos((prev) => ({
-                              ...prev,
-                              [founder.id]: true,
-                            }))
-                          }
-                          className="w-full h-full object-cover object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-105"
-                        />
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/20 to-transparent opacity-80 pointer-events-none" />
+            {FOUNDERS.map((founder, index) => (
+              <Reveal key={founder.id} delayMs={index * 80}>
+                <article className="group h-full bg-[#121212] border border-white/10 hover:border-[#C9A96E]/55 transition-colors duration-300">
+                  <div className="p-6 sm:p-7">
+                    <div className="text-xs uppercase tracking-[0.16em] text-[#C9A96E]">
+                      {founder.label}
                     </div>
-
-                    <div className="p-6 sm:p-7">
-                      <div className="text-xs uppercase tracking-[0.16em] text-[#C9A96E]">
-                        {founder.label}
-                      </div>
-                      <h4 className="mt-2 font-display text-2xl sm:text-3xl tracking-[0.04em] text-white">
-                        {founder.role}
-                      </h4>
-                      <p className="mt-2 text-sm text-[#A0A0A0] leading-relaxed">
-                        {founder.focus}
-                      </p>
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            })}
+                    <h4 className="mt-2 font-display text-2xl sm:text-3xl tracking-[0.04em] text-white">
+                      {founder.role}
+                    </h4>
+                    <p className="mt-2 text-sm text-[#A0A0A0] leading-relaxed">
+                      {founder.focus}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </div>
       </div>
